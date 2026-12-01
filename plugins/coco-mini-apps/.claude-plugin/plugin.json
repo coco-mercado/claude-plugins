@@ -1,8 +1,8 @@
 {
   "name": "coco-mini-apps",
   "displayName": "Coco Mini Apps",
-  "version": "0.22.1",
-  "description": "Build, preview, and publish Coco Wallet mini apps from a conversation: the remote Coco connector plus development skills (UI kit, payments, notifications, email, events, contacts)",
+  "version": "0.23.0",
+  "description": "Deprecated: use the Coco connector (https://mcp.cocowallet.app/mcp), which now serves the skills itself. This plugin only adds that remote connector.",
   "author": {
     "name": "Coco Mercado",
     "url": "https://cocowallet.app"

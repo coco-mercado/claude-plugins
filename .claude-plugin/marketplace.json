@@ -8,7 +8,7 @@
     {
       "name": "coco-mini-apps",
       "source": "./plugins/coco-mini-apps",
-      "description": "Remote connector, optional local MCP, and skills to build and publish Coco Wallet mini apps"
+      "description": "Deprecated: only adds the remote Coco connector, which now serves the skills itself"
     }
   ]
 }

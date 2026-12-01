@@ -11,52 +11,20 @@ Official [Coco Wallet](https://cocowallet.app) plugins for Claude. Build, previe
 
 | Plugin | What it includes |
 |---|---|
-| [`coco-mini-apps`](plugins/coco-mini-apps) | The Coco connector, the Coco skills, and an optional local mode for the Coco team. |
+| [`coco-mini-apps`](plugins/coco-mini-apps) | **Deprecated.** Only adds the Coco connector, which now serves the Coco skills itself. Use the connector directly. |
 
 ## Install
 
-**claude.ai and Cowork:** go to **Customize → Plugins → Add → Add marketplace**, enter `coco-mercado/claude-plugins`, and install **Coco Mini Apps**. Then connect **coco-mini-apps** in the plugin's **Connectors** tab and approve access from your Coco Wallet.
+Use the Coco connector instead of the plugin. It brings the skills itself (through the MCP Skills extension and its `get_skill` tool).
+
+**claude.ai and Cowork:** go to **Customize → Connectors → Add custom connector**, enter `https://mcp.cocowallet.app/mcp`, and approve access from your Coco Wallet.
 
 **Claude Code:**
 
 ```bash
-claude plugin marketplace add coco-mercado/claude-plugins
-claude plugin install coco-mini-apps@coco-plugins
+claude mcp add --transport http -s user coco-mini-apps https://mcp.cocowallet.app/mcp
 ```
 
-Setup details, example prompts, and the list of skills are in the [plugin README](plugins/coco-mini-apps).
+If you already have the plugin, uninstall it once the connector works: `claude plugin uninstall coco-mini-apps@coco-plugins`, or remove it in Customize → Plugins.
 
-## Update
-
-- **claude.ai:** Customize → Plugins → Coco Mini Apps → **Update**.
-- **Claude Code:** `claude plugin update coco-mini-apps@coco-plugins`.
-
-<details>
-<summary>Installed it as <code>mini-apps</code>?</summary>
-
-The plugin was renamed to `coco-mini-apps` in October 2026. In Claude Code:
-
-```bash
-claude plugin uninstall mini-apps@coco-plugins
-claude plugin marketplace update coco-plugins
-claude plugin install coco-mini-apps@coco-plugins
-```
-
-In claude.ai, remove Coco Mini Apps and install it again from the marketplace.
-
-</details>
-
-<details>
-<summary>Using <code>mini-apps-local</code>?</summary>
-
-It's now the local mode of `coco-mini-apps`. In Claude Code:
-
-```bash
-claude plugin uninstall mini-apps-local@coco-plugins
-claude plugin marketplace update coco-plugins
-claude plugin install coco-mini-apps@coco-plugins
-```
-
-Then set `COCO_MINIAPPS_LOCAL=1` in your environment and restart Claude Code.
-
-</details>
+The connector updates on Coco's side: there's nothing to update on your machine.
